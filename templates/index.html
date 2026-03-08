@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>净值估算器</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>净值估算器</h1>
+        <p class="caption">仅供参考，不构成投资建议。数据来源于公开接口。点击基金行可查看详细信息。</p>
+
+        <div class="status-bar">
+            <div class="status-dot" id="statusDot"></div>
+            <span id="statusText">加载中...</span>
+            <span class="last-update" id="lastUpdate"></span>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" data-tab="holdings">持有</div>
+            <div class="tab" data-tab="manage">管理</div>
+        </div>
+
+        <!-- 持有标签页 -->
+        <div class="tab-content active" id="tab-holdings">
+            <div id="quoteMessage"></div>
+
+            <!-- 日期标签栏 -->
+            <div class="quote-date-bar">
+                <div class="date-column">
+                    <span class="date-label">三方估算</span>
+                    <span class="date-value" id="estimateDate">--</span>
+                </div>
+                <div class="date-column">
+                    <span class="date-label">实际涨幅</span>
+                    <span class="date-value" id="fundDate">--</span>
+                </div>
+            </div>
+
+            <!-- 紧凑行情列表 -->
+            <div class="quote-list" id="quoteList">
+                <div class="empty-state">暂无数据</div>
+            </div>
+        </div>
+
+        <!-- 管理标签页 -->
+        <div class="tab-content" id="tab-manage">
+            <div id="manageMessage"></div>
+
+            <div class="search-bar">
+                <div style="position: relative; flex: 1;">
+                    <input type="text" class="search-input" id="searchInput" placeholder="输入基金代码或名称...">
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+                <button class="primary" id="addBtn">添加</button>
+                <button id="refreshBtn">刷新</button>
+            </div>
+
+            <h3 style="margin-bottom: 1rem; font-size: 1rem;">已添加</h3>
+            <div class="fund-list" id="fundList">
+                <div class="empty-state">暂无基金</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="/assets/js/app.js"></script>
+</body>
+</html>
